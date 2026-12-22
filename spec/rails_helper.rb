@@ -41,7 +41,11 @@ ActiveRecord::Migration.maintain_test_schema!
 
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
-  config.fixture_path = "#{::Rails.root}/../fixtures"
+  if config.respond_to?(:fixture_paths=)
+    config.fixture_paths = ["#{::Rails.root}/../fixtures"]
+  else
+    config.fixture_path = "#{::Rails.root}/../fixtures"
+  end
 
   # See database_cleaner.rb about config.use_transactional_fixtures
   # config.use_transactional_fixtures = true
