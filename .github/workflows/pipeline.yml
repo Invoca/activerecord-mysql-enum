@@ -37,10 +37,9 @@ jobs:
       DATABASE_MYSQL_PASSWORD: password
     steps:
     - uses: actions/checkout@v2
-    - uses: ruby/setup-ruby@v1
+    - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
       with:
         ruby-version: ${{ matrix.ruby }}
-        bundler: 2.2.29
         bundler-cache: true
     - run: RAILS_ENV=test bundle exec rake db:create db:migrate
     - run: bundle exec rspec
@@ -52,6 +51,6 @@ jobs:
     runs-on: Ubuntu-latest
     steps:
       - name: Decide whether the needed jobs succeeded or failed
-        uses: re-actors/alls-green@release/v1
+        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
         with:
           jobs: ${{ toJSON(needs) }}
